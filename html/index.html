@@ -53,10 +53,10 @@
             <!-- Продолжительность -->
             <div>
                 <label for="triplength" class="block text-sm font-medium text-gray-700 mb-2">
-                    Продолжительность поездки (дни)
+                    Продолжительность поездки (max 7 days)
                 </label>
 
-                <input id="triplength" type="number" min="1" placeholder="Например: 5" class="w-full px-4 py-3 border border-gray-300 rounded-lg
+                <input id="triplength" type="number" min="1" max="7" placeholder="Например: 5" class="w-full px-4 py-3 border border-gray-300 rounded-lg
                            focus:outline-none focus:ring-2 focus:ring-blue-500
                            focus:border-blue-500 transition">
             </div>
@@ -137,9 +137,6 @@
 
     </div>
 
-    <button type="button" onclick="openModal()">
-        Test
-    </button>
 
     <script>
         let placesInfo = {}
@@ -289,6 +286,14 @@
 
             let answer = await data.json();
             let plan = JSON.parse(answer.qwenData);
+            plan.days = (Array.isArray(plan.days) ? plan.days : [])
+                .filter(day => day && typeof day === "object")
+                .map((day, i) => ({
+                    day: day.day ?? i + 1,
+                    morning:   Array.isArray(day.morning)   ? day.morning   : [],
+                    afternoon: Array.isArray(day.afternoon) ? day.afternoon : [],
+                    evening:   Array.isArray(day.evening)   ? day.evening   : []
+                }))
             
             placesInfo = {}
 
@@ -415,9 +420,10 @@
                 // document.querySelector("#wiki").src = r.src
             }
 
-
-            let bounds = L.latLngBounds(coords2.map((p) => [p.lat, p.lon]))
-            map.fitBounds(bounds, { padding: [30, 30] })
+            if (coords2.length > 0) {
+                let bounds = L.latLngBounds(coords2.map((p) => [p.lat, p.lon]))
+                map.fitBounds(bounds, { padding: [30, 30] })
+            }
 
             statustxt.textContent = 'Найдено мест' + coords2.length
             button.disabled = false
