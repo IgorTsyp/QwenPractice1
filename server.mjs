@@ -66,7 +66,7 @@ let server = createServer(async (req, response) => {
                 format: 'json',
                 messages: [{ role: 'user', content: qwenreq }],
             }),
-            signal: AbortSignal.timeout(120_000),
+            signal: AbortSignal.timeout(300_000),
         })
 
         if (sendqwen.ok === true){

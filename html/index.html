@@ -384,7 +384,10 @@
             console.log(all_places)
             let coords2 = []
             console.log("Теперь определяем GeoCode:")
+            let checked = new Set()
             for (let place of all_places) {
+                if (checked.has(place.name)) continue
+                checked.add(place.name)
                 let result = await geocode(place.name, countryName);
                 if (result) {
                     coords2.push({ place: place.name, lat: result.lat, lon: result.lon })
