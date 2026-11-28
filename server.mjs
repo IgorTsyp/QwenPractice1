@@ -49,7 +49,7 @@ let server = createServer(async (req, response) => {
         if (input.budget === "free") {
             qwenreq += 'The pricing must be free to visit'
         }
-        else if (input.budget === "free") {
+        else if (input.budget === "paid") {
             qwenreq += 'The pricing must be paid to visit'
         }
         else {

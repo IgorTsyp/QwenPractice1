@@ -9,11 +9,11 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
+    <!-- <style>
         .width500 {
             height: 500px;
         }
-    </style>
+    </style> -->
 </head>
 
 <body class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
@@ -32,9 +32,7 @@
         </div>
 
         <!-- Статус -->
-        <p id="statustxt" class="text-center text-gray-500 mb-6">
-            ...
-        </p>
+        <p id="statustxt" class="text-center text-gray-500 mb-6"></p>
 
         <!-- Форма -->
         <form id="form" class="space-y-6">
@@ -70,7 +68,7 @@
 
                 <div class="flex gap-6">
                     <label for="price3" class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
-                        <input id="price3" name="price" type="radio" value="free"
+                        <input id="price3" name="price" type="radio" value="nopref"
                             class="h-4 w-4 accent-blue-600 focus:ring-2 focus:ring-blue-500">
                         No preference 
                     </label>
@@ -155,7 +153,7 @@
 
             if (imgSrc) {
                 modalImg.src = imgSrc
-                modalImg.classList.remove("hidden")
+                // modalImg.classList.remove("hidden")
             } else {
                 modalImg.classList.add("hidden")
             }
@@ -194,19 +192,19 @@
                 `).join("") + `</div>`
         }
 
-        async function run() {
-            const name = document.getElementById('q').value.trim();
-            const out = document.getElementById('result');
-            out.textContent = 'Loading...';
-            try {
-                const r = await getPlaceImage(name);
-                out.innerHTML = `<p> Article: <b>${r.title ?? 'not found'}</b></p>`
-                    + (r.src ? `<img src="${r.src}" alt="${name}"><pre>${r.src}</pre>` : '<p>No image</p>')
-                    + `<p>Request:</p><pre>${r.url}</pre>`;
-            } catch (e) {
-                out.textContent = 'Error: ' + e.message;
-            }
-        }
+        // async function run() {
+        //     const name = document.getElementById('q').value.trim();
+        //     const out = document.getElementById('result');
+        //     out.textContent = 'Loading...';
+        //     try {
+        //         const r = await getPlaceImage(name);
+        //         out.innerHTML = `<p> Article: <b>${r.title ?? 'not found'}</b></p>`
+        //             + (r.src ? `<img src="${r.src}" alt="${name}"><pre>${r.src}</pre>` : '<p>No image</p>')
+        //             + `<p>Request:</p><pre>${r.url}</pre>`;
+        //     } catch (e) {
+        //         out.textContent = 'Error: ' + e.message;
+        //     }
+        // }
 
     </script>
 
